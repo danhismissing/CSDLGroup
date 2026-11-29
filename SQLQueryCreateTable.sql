@@ -1,7 +1,7 @@
 
-create database PHOTOBOOTHMANAGE
+create database testTEST
 go
-use PHOTOBOOTHMANAGE
+use testTEST
 
 create table person(
 PersonId nvarchar (50) primary key,
@@ -103,29 +103,56 @@ primary key (EmployeeId, ShiftId, WorkDate)
 go
 
 ALTER TABLE employee
-add constraint FK_EmployeeId Foreign key (EmployeeId) references person (PersonId);
+ADD CONSTRAINT FK_EmployeeId FOREIGN KEY (EmployeeId) REFERENCES person (PersonId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
 ALTER TABLE customer
-add constraint FK_CustomerId Foreign key (CustomerId) references person (PersonId);
+ADD CONSTRAINT FK_CustomerId FOREIGN KEY (CustomerId) REFERENCES person (PersonId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
+
 ALTER TABLE store
-add constraint FK_ManagerId Foreign key (ManagerId) references employee (EmployeeId);
+ADD CONSTRAINT FK_ManagerId FOREIGN KEY (ManagerId) REFERENCES employee (EmployeeId);
+
+
 ALTER TABLE booth
-add constraint FK_StoreId Foreign key (StoreId) references store (StoreId);
+ADD CONSTRAINT FK_StoreId FOREIGN KEY (StoreId) REFERENCES store (StoreId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
+
 ALTER TABLE photo_session
-add constraint FK_ShiftId Foreign key (ShiftId) references work_shift (ShiftId),
-constraint FK_BoothId Foreign key (BoothId) references booth (BoothId),
-constraint CustomerId Foreign key (CustomerId) references customer (CustomerId),
-constraint F_EmployeeId Foreign key (EmployeeId) references employee (EmployeeId);
+ADD CONSTRAINT FK_ShiftId FOREIGN KEY (ShiftId) REFERENCES work_shift (ShiftId)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT FK_BoothId FOREIGN KEY (BoothId) REFERENCES booth (BoothId)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT CustomerId FOREIGN KEY (CustomerId) REFERENCES customer (CustomerId)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT F_EmployeeId FOREIGN KEY (EmployeeId) REFERENCES employee (EmployeeId);
+
+
 ALTER TABLE about
-add constraint K_SessionId Foreign key (SessionId) references photo_session (SessionId),
-constraint F_FrameId Foreign key (FrameId) references frame (FrameId);
+ADD CONSTRAINT K_SessionId FOREIGN KEY (SessionId) REFERENCES photo_session (SessionId)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT F_FrameId FOREIGN KEY (FrameId) REFERENCES frame (FrameId)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+
 ALTER TABLE collab_frame
-add constraint FK_FrameId Foreign key (FrameId) references frame (FrameId);
+ADD CONSTRAINT FK_FrameId FOREIGN KEY (FrameId) REFERENCES frame (FrameId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
 ALTER TABLE basic_frame
-add constraint _FrameId Foreign key (FrameId) references frame (FrameId);
+ADD CONSTRAINT _FrameId FOREIGN KEY (FrameId) REFERENCES frame (FrameId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
 ALTER TABLE file_digital
-add constraint _SessionId Foreign key (SessionId) references photo_session (SessionId);
+ADD CONSTRAINT _SessionId FOREIGN KEY (SessionId) REFERENCES photo_session (SessionId)
+ON DELETE CASCADE ON UPDATE CASCADE;
+
+
 ALTER TABLE works
-add constraint K_EmployeeId Foreign key (EmployeeId) references employee (EmployeeId),
-constraint F_ShiftId Foreign key (ShiftId) references work_shift (ShiftId);
+ADD CONSTRAINT K_EmployeeId FOREIGN KEY (EmployeeId) REFERENCES employee (EmployeeId)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT F_ShiftId FOREIGN KEY (ShiftId) REFERENCES work_shift (ShiftId)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
 
